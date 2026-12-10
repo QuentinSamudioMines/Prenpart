@@ -111,7 +111,7 @@ footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2.5rem; font-siz
 <main class="wrap">
   <div class="hero">
     <h1>PrenPart</h1>
-    <p class="lead">Simulateur d'autoconsommation collective d'énergie. Évaluez la viabilité énergétique et économique d'une opération à partir des courbes de charge de ses participants.</p>
+    <p class="lead">Simulateur d'autoconsommation collective d'énergie pour une énergie vraiment citoyenne. Évaluez la viabilité énergétique et économique d'une opération à partir des courbes de charge de ses participants.</p>
     <div class="dl">
       <a class="btn" href="https://github.com/QuentinSamudioMines/Prenpart/releases/latest/download/dist.zip" download>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>
@@ -133,7 +133,7 @@ footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2.5rem; font-siz
 
   <section>
     <h2>Projet open source</h2>
-    <p style="max-width:64ch">PrenPart est un projet open source développé pour soutenir l'autoconsommation collective citoyenne. Il permet à des collectifs d'habitants, d'associations et de collectivités d'évaluer eux-mêmes la viabilité énergétique et économique de leur opération, avec un outil ouvert, gratuit et dont le code est consultable. Les contributions sont bienvenues sur le <a href="https://github.com/QuentinSamudioMines/Prenpart">dépôt GitHub</a>.</p>
+    <p style="max-width:64ch">PrenPart est un projet open source développé pour soutenir l'autoconsommation collective citoyenne et réalisé par Quentin Samudio (moi qui vous écrit). L'objectif est de permettre à des collectifs d'habitants, d'associations et de collectivités d'évaluer eux-mêmes la viabilité énergétique et économique de leur opération, avec un outil ouvert, gratuit et dont le code est consultable. Les contributions et suggestions sont bienvenues contacté moi via https://www.linkedin.com/in/quentin-samudio-9a3a42156/ pour un premier contact.</a>.</p>
   </section>
 
   <section>
@@ -143,19 +143,10 @@ footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2.5rem; font-siz
       <li>Lancez <code>PrenPart.exe</code> : le serveur démarre et le navigateur s'ouvre automatiquement.</li>
       <li>Importez les fichiers CSV des participants, puis lancez une simulation.</li>
     </ol>
-    <p class="notice"><strong>Projet récent, exécutable non signé.</strong> Certains antivirus peuvent le bloquer ou afficher un avertissement : il s'agit d'un faux positif courant pour ce type de logiciel. Le code source est public et consultable sur le dépôt GitHub.</p>
+    <p class="notice"><strong>Projet récent, exécutable non signé.</strong> Certains antivirus peuvent le bloquer ou afficher un avertissement : il s'agit d'un faux positif courant pour ce type de logiciel. Le code source est public et consultable sur le dépôt GitHub. pour contourner ces problèmes clonez le dépôt et compilez le projet vous-même.</p>
     <p class="notice">Si Windows SmartScreen affiche « Windows a protégé votre PC », choisissez « Informations complémentaires », puis « Exécuter quand même ». Si votre antivirus bloque ou supprime <code>PrenPart.exe</code>, ajoutez le dossier extrait à ses exclusions. Sur un ordinateur géré par une entreprise ou une université, l'exclusion doit être demandée au service informatique.</p>
   </section>
 
-  <section>
-    <h2>Informations techniques</h2>
-    <dl class="spec">
-      <dt>Exécution</dt><dd>Locale, aucune donnée envoyée en ligne</dd>
-      <dt>Données</dt><dd>%APPDATA%\PrenPart</dd>
-      <dt>Fichiers CSV</dt><dd>Linky W / PT30M, normalisés en Wh par 15 min</dd>
-      <dt>Architecture</dt><dd>FastAPI + interface web JS + moteur csc_engine</dd>
-    </dl>
-  </section>
 </main>
 
 <footer>
