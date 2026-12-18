@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide d'utilisation — PrenPart</title>
+<meta name="description" content="Guide d'utilisation de PrenPart : installation, import des données, simulation et résultats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+      PrenPart
+    </a>
+    <nav class="main" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="projet.html">Le projet</a><a href="guide.html" aria-current="page">Guide</a><a href="versions.html">Versions</a><a href="contact.html">Contact</a><a href="https://github.com/QuentinSamudioMines/Prenpart">GitHub</a></nav>
+  </div>
+</header>
+
+<main class="wrap page prose">
+<h1>Guide d'utilisation</h1>
+<p class="lead">De l'installation à la lecture des résultats.</p>
+
+<section>
+  <h2>1. Installer et lancer</h2>
+  <ol>
+    <li>Téléchargez <code>dist.zip</code> depuis la <a href="index.html">page d'accueil</a>.</li>
+    <li>Extrayez le zip dans un dossier local (pas dans un dossier synchronisé OneDrive, ni directement depuis le zip).</li>
+    <li>Lancez <code>PrenPart.exe</code>. Le serveur démarre et le navigateur s'ouvre automatiquement.</li>
+  </ol>
+  <p>Si Windows ou votre antivirus bloque le fichier, voir la section « Problèmes courants » plus bas.</p>
+</section>
+
+<section>
+  <h2>2. Créer un projet</h2>
+  <p>Un projet correspond à une opération d'autoconsommation collective. Il conserve ses propres tarifs, sa méthode de répartition et ses paramètres financiers.</p>
+</section>
+
+<section>
+  <h2>3. Ajouter les participants</h2>
+  <p>Ajoutez chaque participant (consommateur, ou producteur photovoltaïque) et importez son fichier CSV de courbe de charge. Les fichiers Linky (puissance W ou pas PT30M) sont acceptés et normalisés en Wh par pas de 15 minutes. Un aperçu de la courbe s'affiche après l'import pour vérifier les données.</p>
+  <p>Les fichiers sont obtenus par chaque participant depuis son espace client Enedis, avec son accord.</p>
+</section>
+
+<section>
+  <h2>4. Régler tarifs et répartition</h2>
+  <p>Renseignez les tarifs applicables, choisissez la méthode de répartition de la production entre participants et saisissez les paramètres financiers de l'opération.</p>
+</section>
+
+<section>
+  <h2>5. Lancer la simulation</h2>
+  <p>La simulation énergétique calcule, au pas de 15 minutes, la part de production consommée localement. La simulation financière en déduit la VAN (valeur actuelle nette) et le TRI (taux de rentabilité interne), ainsi que les économies par participant.</p>
+</section>
+
+<section>
+  <h2>6. Sauvegarder et comparer</h2>
+  <p>Enregistrez vos opérations dans la bibliothèque pour comparer plusieurs scénarios.</p>
+</section>
+
+<section>
+  <h2>Problèmes courants</h2>
+  <h3>Windows SmartScreen affiche un avertissement</h3>
+  <p>Choisissez « Informations complémentaires », puis « Exécuter quand même ». L'exécutable n'est pas signé, ce qui déclenche cet avertissement pour tout logiciel récent.</p>
+  <h3>L'antivirus bloque ou supprime PrenPart.exe</h3>
+  <p>Restaurez le fichier depuis la quarantaine et ajoutez le dossier extrait aux exclusions de l'antivirus. Sur un ordinateur géré par une entreprise ou une université, l'exclusion doit être demandée au service informatique.</p>
+  <h3>Message « Windows ne parvient pas à accéder au périphérique, au chemin d'accès ou au fichier »</h3>
+  <p>Le fichier a généralement été supprimé ou bloqué par un antivirus. Vérifiez qu'il existe toujours dans le dossier, puis voir le point précédent.</p>
+  <h3>Où sont stockées mes données ?</h3>
+  <p>Dans <code>%APPDATA%\PrenPart</code>. Pour tout supprimer, effacez le dossier du logiciel et ce dossier de données.</p>
+  <h3>Autre problème</h3>
+  <p>Écrivez-nous via la page <a href="contact.html">Contact</a> en précisant votre version de Windows et le message d'erreur exact.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PrenPart &mdash; projet open source pour l'autoconsommation collective citoyenne.</span>
+    <a href="mentions.html">Mentions légales</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le projet — PrenPart</title>
+<meta name="description" content="PrenPart est un projet open source pour l'autoconsommation collective citoyenne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+      PrenPart
+    </a>
+    <nav class="main" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="projet.html" aria-current="page">Le projet</a><a href="guide.html">Guide</a><a href="versions.html">Versions</a><a href="contact.html">Contact</a><a href="https://github.com/QuentinSamudioMines/Prenpart">GitHub</a></nav>
+  </div>
+</header>
+
+<main class="wrap page prose">
+<h1>Le projet</h1>
+<p class="lead">PrenPart aide les collectifs citoyens à évaluer la viabilité d'une opération d'autoconsommation collective avant de se lancer.</p>
+
+<section>
+  <h2>Contexte</h2>
+  <p>En France, l'autoconsommation collective a été définie par l'ordonnance n°2016-1019 du 27 juillet 2016 [1]. Il s'agit de la fourniture d'électricité entre un ou plusieurs producteurs et un ou plusieurs consommateurs finals liés entre eux au sein d'une personne morale [2].</p>
+  <p>Cette personne morale, dite organisatrice (PMO), est l'interlocutrice du gestionnaire de réseau et lui indique la répartition de la production autoconsommée [2][3]. Les participants doivent aussi respecter un critère de proximité géographique : dans le cas standard, 2 km au maximum entre les participants les plus éloignés [1].</p>
+  <p>Le cadre juridique évolue régulièrement. Vérifiez les textes en vigueur avant de lancer une opération.</p>
+  <p>Avant de s'engager, un collectif doit répondre à des questions concrètes : quelle part de la production sera consommée sur place, comment la répartir entre participants, et l'opération est-elle rentable ?</p>
+</section>
+
+<section>
+  <h2>Objectif</h2>
+  <p>Fournir un outil ouvert et gratuit pour répondre à ces questions à partir des courbes de charge réelles des participants, sans dépendre d'un bureau d'études. L'outil s'adresse aux associations, collectifs d'habitants et collectivités.</p>
+</section>
+
+<section>
+  <h2>Principes</h2>
+  <ul>
+    <li><strong>Open source</strong> : le code est public et consultable sur GitHub.</li>
+    <li><strong>Local</strong> : le logiciel s'exécute sur votre ordinateur. Les données des participants ne quittent pas votre machine.</li>
+    <li><strong>Transparent</strong> : le moteur de calcul est une bibliothèque Python indépendante, séparée de l'interface.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>À propos de l'auteur</h2>
+  <p>Je m'appelle Quentin Samudio, et je suis l'auteur de PrenPart.</p>
+  <p>L'autoconsommation collective me paraît une approche intéressante pour permettre à des citoyens de s'approprier la production d'énergie locale et d'en maîtriser le coût. Or les outils de simulation existants sont souvent propriétaires et techniques, ce qui peut limiter l'accès des petits collectifs à ce type d'étude.</p>
+  <p>PrenPart propose une alternative ouverte, gratuite et transparente, pour que chacun puisse comprendre et vérifier les calculs. C'est une contribution modeste, que j'espère utile, et tout retour est le bienvenu.</p>
+</section>
+
+<section>
+  <h2>Statut</h2>
+  <p>PrenPart est un projet récent, en cours de développement. Les résultats de simulation sont indicatifs et ne remplacent pas une étude de faisabilité complète. Les retours d'utilisateurs sont essentiels pour l'améliorer.</p>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ol>
+    <li>Commission de régulation de l'énergie, <a href="https://www.cre.fr/fileadmin/Documents/Deliberations/2024/241218_2024-231_Projet_Arrete_Autoconso_Collective.pdf">délibération n°2024-231 (décembre 2024)</a> sur un projet d'arrêté relatif à l'autoconsommation collective : rappel de l'ordonnance de 2016 et du critère de proximité fixé par l'arrêté du 21 novembre 2019.</li>
+    <li>Sénat, <a href="https://www.senat.fr/questions/base/2023/qSEQ230205168.html">réponse à la question écrite n°05168 (2023)</a> sur l'article L. 315-2 du code de l'énergie.</li>
+    <li>Enedis, <a href="https://enedis.fr/media/3006/download">documentation technique de référence</a> sur l'autoconsommation collective et le rôle de la personne morale organisatrice.</li>
+    <li>Code de l'énergie, articles L. 315-2 et suivants (Légifrance).</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Contribuer</h2>
+  <p>Vous pouvez signaler un bug ou proposer une amélioration via les <a href="https://github.com/QuentinSamudioMines/Prenpart/issues">issues GitHub</a>, ou participer au code sur le <a href="https://github.com/QuentinSamudioMines/Prenpart">dépôt</a>. Pour toute autre question, consultez la page <a href="contact.html">Contact</a>.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PrenPart &mdash; projet open source pour l'autoconsommation collective citoyenne.</span>
+    <a href="mentions.html">Mentions légales</a>
+  </div>
+</footer>
+
+</body>
+</html>

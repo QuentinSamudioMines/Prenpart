@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versions — PrenPart</title>
+<meta name="description" content="Historique des versions de PrenPart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+      PrenPart
+    </a>
+    <nav class="main" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="projet.html">Le projet</a><a href="guide.html">Guide</a><a href="versions.html" aria-current="page">Versions</a><a href="contact.html">Contact</a><a href="https://github.com/QuentinSamudioMines/Prenpart">GitHub</a></nav>
+  </div>
+</header>
+
+<main class="wrap page prose">
+<h1>Versions</h1>
+<p class="lead">Historique des versions publiées. La dernière version est toujours disponible sur la <a href="index.html">page d'accueil</a>.</p>
+<div id="releases">
+  <p>Chargement&hellip;</p>
+  <noscript><p>JavaScript est nécessaire pour afficher la liste. Consultez-la sur <a href="https://github.com/QuentinSamudioMines/Prenpart/releases">GitHub</a>.</p></noscript>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PrenPart &mdash; projet open source pour l'autoconsommation collective citoyenne.</span>
+    <a href="mentions.html">Mentions légales</a>
+  </div>
+</footer>
+<script>
+(function () {
+  var repo = "QuentinSamudioMines/Prenpart";
+  var box = document.getElementById("releases");
+  function fail() {
+    box.textContent = "";
+    var p = document.createElement("p");
+    p.append("Impossible de charger la liste. Consultez-la directement sur ");
+    var a = document.createElement("a");
+    a.href = "https://github.com/" + repo + "/releases";
+    a.textContent = "GitHub";
+    p.append(a, ".");
+    box.append(p);
+  }
+  fetch("https://api.github.com/repos/" + repo + "/releases")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (list) {
+      box.textContent = "";
+      if (!list.length) { box.textContent = "Aucune version publiée pour le moment."; return; }
+      list.forEach(function (rel) {
+        var el = document.createElement("article");
+        el.className = "release";
+        var h = document.createElement("h3");
+        h.textContent = rel.name || rel.tag_name;
+        var m = document.createElement("span");
+        m.className = "meta";
+        m.textContent = rel.tag_name + " \u00b7 " + new Date(rel.published_at).toLocaleDateString("fr-FR");
+        el.append(h, m);
+        if (rel.body) {
+          var n = document.createElement("p");
+          n.className = "notes";
+          n.textContent = rel.body;
+          el.append(n);
+        }
+        (rel.assets || []).forEach(function (as) {
+          var a = document.createElement("a");
+          a.className = "asset";
+          a.href = as.browser_download_url;
+          a.textContent = as.name;
+          el.append(a);
+        });
+        box.append(el);
+      });
+    })
+    .catch(fail);
+})();
+</script>
+</body>
+</html>
