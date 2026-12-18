@@ -46,10 +46,35 @@ try { var t = localStorage.getItem("prenpart-theme"); if (t === "dark" || t === 
   <p>Un projet correspond à une opération d'autoconsommation collective. Il conserve ses propres tarifs, sa méthode de répartition et ses paramètres financiers.</p>
 </section>
 
-<section>
+<section id="formats">
   <h2>3. Ajouter les participants</h2>
-  <p>Ajoutez chaque participant (consommateur, ou producteur photovoltaïque) et importez son fichier CSV de courbe de charge. Les fichiers Linky (puissance W ou pas PT30M) sont acceptés et normalisés en Wh par pas de 15 minutes. Un aperçu de la courbe s'affiche après l'import pour vérifier les données.</p>
+  <p>Ajoutez chaque participant (consommateur, ou producteur photovoltaïque) et importez son fichier CSV de courbe de charge. Un aperçu de la courbe s'affiche après l'import pour vérifier les données.</p>
   <p>Les fichiers sont obtenus par chaque participant depuis son espace client Enedis, avec son accord.</p>
+
+  <h3>Formats acceptés</h3>
+  <p><strong>Export Linky (recommandé).</strong> Le format des fichiers de mesure Enedis/Linky est accepté tel quel : séparateur « ; », dates au format JJ/MM/AAAA et colonnes :</p>
+  <ul>
+    <li><code>Horodate</code> : date et heure de la mesure ;</li>
+    <li><code>Valeur</code> : énergie ou puissance sur la période ;</li>
+    <li><code>Unite</code> : <code>W</code>, <code>kW</code>, <code>Wh</code> ou <code>kWh</code> ;</li>
+    <li><code>Periodicite</code> : pas de temps au format ISO 8601 (<code>PT30M</code>, <code>PT1H</code>, <code>P1D</code>…).</li>
+  </ul>
+  <p><strong>Format simple.</strong> Un fichier à deux colonnes <code>Time</code> et <code>Value</code> convient aussi, en <code>.csv</code> ou <code>.xlsx</code>. D'autres noms de colonnes sont reconnus (<code>Date</code>, <code>Heure</code>, <code>Timestamp</code> pour le temps ; <code>Values</code>, <code>Energie</code>, <code>Puissance</code> pour la valeur). Le séparateur (<code>;</code> ou <code>,</code>) est détecté automatiquement.</p>
+
+  <h3>Normalisation automatique</h3>
+  <p>Avant le calcul, les fichiers sont ramenés à un format commun :</p>
+  <ul>
+    <li>les valeurs sont converties en Wh et réparties au pas de 15 minutes, quelle que soit la périodicité d'origine ;</li>
+    <li>les trous dans les données sont comblés par interpolation linéaire : une courbe incomplète ou irrégulière reste utilisable ;</li>
+    <li>les dates au format JJ/MM/AAAA ou AAAA-MM-JJ sont acceptées, et l'année exacte des données n'a pas d'importance.</li>
+  </ul>
+
+  <h3>Exemples de fichiers</h3>
+  <ul>
+    <li><a href="exemples/consommation_linky_exemple.csv" download>Télécharger un exemple de consommation Linky</a> (extrait, 3 jours)</li>
+    <li><a href="exemples/production_pv_linky_exemple.csv" download>Télécharger un exemple de production PV Linky</a> (extrait, 3 jours)</li>
+    <li><a href="exemples/format_simple_exemple.csv" download>Télécharger un exemple au format simple</a> (Time/Value)</li>
+  </ul>
 </section>
 
 <section>
